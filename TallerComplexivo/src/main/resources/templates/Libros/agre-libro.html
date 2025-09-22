@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Agregar libro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background:
+                linear-gradient(135deg, rgba(255, 236, 210, 0.95) 0%, rgba(252, 182, 159, 0.95) 100%),
+                url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1920&h=1080&fit=crop&crop=center') center/cover fixed;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                url('https://images.unsplash.com/photo-1519904981063-b0cf448d479e?w=400&h=600&fit=crop'),
+                url('https://images.unsplash.com/photo-1544716278-e513176f20a5?w=400&h=600&fit=crop'),
+                url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=400&h=600&fit=crop'),
+                url('https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=400&h=600&fit=crop'),
+                url('https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400&h=600&fit=crop');
+            background-position:
+                2% 20%,
+                95% 15%,
+                8% 80%,
+                92% 75%,
+                50% 5%;
+            background-repeat: no-repeat;
+            background-size: 120px 180px, 100px 150px, 130px 195px, 110px 165px, 140px 210px;
+            opacity: 0.08;
+            z-index: -1;
+            animation: gentleFloat 25s ease-in-out infinite;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-8px) rotate(0.5deg);
+            }
+            50% {
+                transform: translateY(-3px) rotate(-0.5deg);
+            }
+            75% {
+                transform: translateY(-12px) rotate(0.3deg);
+            }
+        }
+
+        /* Navbar estilizada */
+        .navbar {
+            background: linear-gradient(135deg, #a8edea, #fed6e3) !important;
+            box-shadow: 0 4px 20px rgba(168, 237, 234, 0.3);
+            padding: 15px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            color: #6b5b95 !important;
+            font-weight: 700 !important;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar-brand::before {
+            content: '\f02d';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            font-size: 1.2em;
+            color: #c4a5a5;
+        }
+
+        .navbar-brand:hover {
+            color: #5a4d7a !important;
+            transform: scale(1.02);
+            transition: all 0.3s ease;
+        }
+
+        .navbar .ms-auto {
+            color: #6b5b95 !important;
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .navbar .ms-auto::before {
+            content: '\f2f5';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: #c4a5a5;
+        }
+
+        .navbar .ms-auto:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+            color: #5a4d7a !important;
+        }
+
+        /* Container principal */
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            margin-top: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            flex: 1;
+            max-width: 800px;
+            animation: slideUpFade 0.6s ease;
+        }
+
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Título principal */
+        h1 {
+            background: linear-gradient(135deg, #c4a5a5, #a8859f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            margin-bottom: 30px;
+            text-shadow: none;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, #c4a5a5, #a8859f);
+            border-radius: 2px;
+        }
+
+        /* Estilos para formulario */
+        .form-label {
+            font-weight: 600;
+            color: #6b5b95;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            border: 2px solid rgba(107, 91, 149, 0.2);
+            border-radius: 12px;
+            padding: 12px 16px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .form-control:focus {
+            border-color: #6b5b95;
+            box-shadow: 0 0 0 0.25rem rgba(107, 91, 149, 0.25);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Botón guardar */
+        .btn-success {
+            background: linear-gradient(135deg, #fad0c4, #ffd1ff) !important;
+            border: none !important;
+            border-radius: 25px !important;
+            padding: 12px 30px !important;
+            font-weight: 600 !important;
+            color: #6b5b95 !important;
+            box-shadow: 0 6px 20px rgba(255, 182, 193, 0.3) !important;
+            transition: all 0.3s ease !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-success::before {
+            content: '\f02e';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: #6b5b95;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-3px) !important;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.4) !important;
+            background: linear-gradient(135deg, #f8b5b1, #ffccff) !important;
+            color: #6b5b95 !important;
+        }
+
+        /* Estilos para select */
+        .form-select {
+            border: 2px solid rgba(107, 91, 149, 0.2);
+            border-radius: 12px;
+            padding: 12px 16px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8) url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%236b5b95' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") right 12px center/16px 12px no-repeat;
+        }
+
+        .form-select:focus {
+            border-color: #6b5b95;
+            box-shadow: 0 0 0 0.25rem rgba(107, 91, 149, 0.25);
+            background: rgba(255, 255, 255, 0.95) url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%236b5b95' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") right 12px center/16px 12px no-repeat;
+        }
+
+        /* Grupo de formulario */
+        .mb-3 {
+            margin-bottom: 1.5rem !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+                margin: 15px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .form-control, .form-select {
+                padding: 10px 14px;
+            }
+
+            .navbar-brand {
+                font-size: 1.3rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar  navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/" style="font-size:1.5rem;">Sabiduría en Páginas</a>
+        <a class="navbar-brand ms-auto"  href="/logout" style="font-size:1.2rem;">Cerrar Sesión</a>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <h1 class="text-center mb-4" th:text="${libro.id == null} ? 'Agregar Libro' : 'Editar Libro'">Agregar Libro</h1>
+
+    <form th:action="${libro.id} == null ? @{/agre-libro} : @{/libro/edit/{id}(id=${libro.id})}"
+          th:object="${libro}" method="post">
+        <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre del Libro</label>
+            <input th:field="*{nombre}" type="text" class="form-control" id="nombre" name="name" required
+                   placeholder="Ingresa el nombre del libro">
+        </div>
+
+        <div class="mb-3">
+            <label for="price" class="form-label">Precio ($)</label>
+            <input th:field="*{price}" type="number" class="form-control" id="price" name="price" required
+                   placeholder="0.00" step="0.01" min="0">
+        </div>
+
+        <div class="mb-3">
+            <label for="stock" class="form-label">Cantidad en Stock</label>
+            <input th:field="*{stock}" type="number" class="form-control" id="stock" name="stock" required
+                   placeholder="0" min="0">
+        </div>
+
+        <div class="mb-3">
+            <label for="description" class="form-label">Descripción</label>
+            <textarea th:field="*{description}" class="form-control" id="description" name="description"
+                      rows="4" required placeholder="Describe el libro..."></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label for="category" class="form-label">Categoría</label>
+            <select th:field="*{category}" class="form-select" id="category" name="category.id" required>
+                <option value="">Selecciona una categoría</option>
+                <th:block th:each="category : ${categories}">
+                    <option th:value="${category.id}" th:text="${category.name}"></option>
+                </th:block>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            <span th:text="${libro.id == null} ? 'Guardar Libro' : 'Actualizar Libro'">Guardar Libro</span>
+        </button>
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+</html>
